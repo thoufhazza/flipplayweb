@@ -23,7 +23,7 @@ Platform katalog hiburan digital (anime, drama, manga, light novel). Proyek prak
 ## Struktur Folder
 
 ```
-demo web/
+flipplayweb/                   (akar repo)
 ├── flipplay-api/              Backend Laravel (REST API)
 │   ├── app/Http/Controllers   AuthController, MediaController, UserCollectionController
 │   ├── app/Http/Middleware    CheckRole (alias "role")
@@ -36,8 +36,12 @@ demo web/
 │   ├── api.js                 apiFetch, sesi login, helper UI
 │   ├── index.html + script.js Halaman utama (katalog dari API)
 │   ├── login.html, register.html + auth.js
-│   └── studio.html + studio.js Creator Studio (khusus creator)
+│   ├── studio.html + studio.js Creator Studio (khusus creator)
+│   └── main.css, output.css   Sumber dan hasil build Tailwind
 ├── scripts/build-config.js    Pembuat src/config.js
+├── backend/                   Latihan OOP PHP dari modul sebelumnya (tidak dipakai)
+├── package.json               Script npm (build:config, build:css, serve)
+├── composer.json              Dependency PHP di root
 ├── API.md                     Dokumentasi endpoint
 └── README.md
 ```
@@ -50,6 +54,13 @@ demo web/
 | creator | `creator@flipplay.test` | `creator123` | Semua akses user + Creator Studio |
 
 Akun baru dari halaman Daftar selalu berole `user`. Akun creator hanya bisa dibuat lewat seeder.
+
+## Mengambil Proyek
+
+```bash
+git clone https://github.com/thoufhazza/flipplayweb.git
+cd flipplayweb
+```
 
 ## Menjalankan Backend
 
@@ -74,7 +85,7 @@ tanpa `/` di akhir). Setelah mengubah `.env`, jalankan `php artisan config:clear
 
 ## Menjalankan Frontend
 
-Prasyarat: Node.js dan PHP (PHP hanya dipakai sebagai web server statis). Dari folder `demo web/`:
+Prasyarat: Node.js dan PHP (PHP hanya dipakai sebagai web server statis). Dari akar repo:
 
 ```bash
 npm install
