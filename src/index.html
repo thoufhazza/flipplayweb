@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipPlay - Digital Entertainment Platform</title>
+  <link href="./output.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans antialiased">
+
+  <header class="sticky top-0 z-50 bg-gray-900/90 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <div class="flex items-center space-x-2">
+          <span class="text-2xl font-black text-indigo-400">
+            FlipPlay
+          </span>
+        </div>
+
+        <nav class="hidden md:flex space-x-8 text-sm font-medium">
+          <a href="#home" class="text-gray-300 hover:text-indigo-400 transition">Beranda</a>
+          <a href="#fitur" class="text-gray-300 hover:text-indigo-400 transition">Layanan</a>
+          <a href="#katalog" class="text-gray-300 hover:text-indigo-400 transition">The Vibe Grid</a>
+          <a href="#kontak" class="text-gray-300 hover:text-indigo-400 transition">Kontak</a>
+        </nav>
+
+        <div class="flex items-center space-x-3">
+          <!-- Tamu: belum login -->
+          <div id="nav-guest" class="flex items-center space-x-3">
+            <a href="login.html" class="text-gray-300 hover:text-indigo-400 px-3 py-2 text-sm font-medium transition">Masuk</a>
+            <a href="register.html" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg font-medium transition text-sm">Daftar</a>
+          </div>
+
+          <!-- Sudah login: menu Creator Studio hanya tampil untuk role creator -->
+          <div id="nav-user" class="hidden">
+            <div class="flex items-center space-x-3">
+              <a id="creator-studio-menu" href="studio.html" class="hidden bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg font-medium transition text-sm">Creator Studio</a>
+              <span id="nav-user-name" class="hidden sm:inline text-sm text-gray-300"></span>
+              <button id="logout-btn" type="button" class="bg-gray-800 hover:bg-gray-700 text-gray-200 px-4 py-2 rounded-lg border border-gray-700 font-medium transition text-sm cursor-pointer">Logout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4"><div id="flash" class="hidden" role="alert"></div></div>
+    <section id="home" class="py-20 md:py-28 bg-gray-900 px-4 sm:px-6 lg:px-8 border-b border-gray-800">
+      <div class="max-w-7xl mx-auto text-center">
+        <span class="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-indigo-400 bg-indigo-950/60 border border-indigo-800/50 rounded-full">
+          Platform Hiburan All-in-One
+        </span>
+        <h1 class="mt-6 text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight">
+          Satu Aplikasi untuk <br class="hidden sm:inline">
+          <span class="text-indigo-400">
+            Anime, Drama, Manga, & Light Novel
+          </span>
+        </h1>
+        <p class="mt-6 text-lg text-gray-400 max-w-2xl mx-auto">
+          FlipPlay mengintegrasikan layanan video streaming dan digital reading ke dalam satu platform modern. Nikmati hiburan digital tanpa batas di mana saja.
+        </p>
+        <div class="mt-8 flex justify-center gap-4">
+          <a href="#katalog" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-3 rounded-xl shadow-lg transition">
+            Jelajahi Vibe Grid
+          </a>
+          <a href="#fitur" class="bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold px-6 py-3 rounded-xl border border-gray-700 transition">
+            Pelajari Fitur
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="katalog" class="py-16 bg-gray-900 px-4 sm:px-6 lg:px-8 border-b border-gray-800">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl font-bold text-white">The Vibe Grid</h2>
+          <p class="mt-2 text-gray-400">Temukan hiburan digital sesuai dengan suasana hati Anda hari ini.</p>
+        </div>
+
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
+          <div class="w-full md:w-1/3">
+            <input id="search-input" type="text" placeholder="Cari judul konten..." 
+                   class="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white focus:outline-none focus:border-indigo-500 text-sm">
+          </div>
+
+          <div class="flex flex-wrap gap-2 justify-center">
+            <button data-aura="all" class="aura-btn bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer">Semua Vibe</button>
+            <button data-aura="high-energy" class="aura-btn bg-gray-800 text-gray-300 hover:bg-gray-700 px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer"> High Energy</button>
+            <button data-aura="melancholy" class="aura-btn bg-gray-800 text-gray-300 hover:bg-gray-700 px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer">Melancholy</button>
+            <button data-aura="binge-mode" class="aura-btn bg-gray-800 text-gray-300 hover:bg-gray-700 px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer">Binge Mode</button>
+          </div>
+        </div>
+
+        <div id="loading-message" class="text-center py-12 text-indigo-400 font-medium hidden" aria-live="polite">
+          Memuat data dari server FlipPlay...
+        </div>
+        <div id="error-message" class="text-center py-12 text-red-400 font-medium hidden"></div>
+
+        <div id="anime-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        </div>
+
+        <div id="pagination" class="mt-8 flex justify-center items-center gap-3"></div>
+      </div>
+    </section>
+
+    <section id="fitur" class="py-16 bg-gray-900 px-4 sm:px-6 lg:px-8 border-b border-gray-800">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-white">Layanan Unggulan FlipPlay</h2>
+          <p class="mt-2 text-gray-400">Pengalaman streaming dan membaca terpadu untuk semua pengguna.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <article class="bg-gray-800 p-6 rounded-2xl border border-gray-700/50 hover:border-indigo-500/50 transition">
+            <div class="w-12 h-12 bg-indigo-600/20 text-indigo-400 rounded-xl flex items-center justify-center text-2xl font-bold mb-4">
+              🎬
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Anime Streaming</h3>
+            <p class="text-gray-400 text-sm">Nonton anime kualitas HD hingga 4K dengan subtitle bahasa Indonesia resmi dan update tercepat.</p>
+          </article>
+
+          <article class="bg-gray-800 p-6 rounded-2xl border border-gray-700/50 hover:border-indigo-500/50 transition">
+            <div class="w-12 h-12 bg-purple-600/20 text-purple-400 rounded-xl flex items-center justify-center text-2xl font-bold mb-4">
+              📺
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Drama Serial</h3>
+            <p class="text-gray-400 text-sm">Koleksi drama Asia populer lengkap dengan fitur unduh offline untuk ditonton kapan saja.</p>
+          </article>
+
+          <article class="bg-gray-800 p-6 rounded-2xl border border-gray-700/50 hover:border-indigo-500/50 transition">
+            <div class="w-12 h-12 bg-pink-600/20 text-pink-400 rounded-xl flex items-center justify-center text-2xl font-bold mb-4">
+              📖
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Manga Reader</h3>
+            <p class="text-gray-400 text-sm">Baca ribuan chapter komik Jepang dengan pembaca digital yang responsif dan nyaman di mata.</p>
+          </article>
+
+          <article class="bg-gray-800 p-6 rounded-2xl border border-gray-700/50 hover:border-indigo-500/50 transition">
+            <div class="w-12 h-12 bg-emerald-600/20 text-emerald-400 rounded-xl flex items-center justify-center text-2xl font-bold mb-4">
+              📚
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Light Novel</h3>
+            <p class="text-gray-400 text-sm">Akses novel digital interaktif dengan fitur bookmark, penyesuaian font, dan dark mode.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" class="py-16 bg-gray-800/50 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-xl mx-auto">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-white">Hubungi Tim FlipPlay</h2>
+          <p class="mt-2 text-gray-400">Ingin tahu lebih banyak atau memberikan masukan? Kirim pesan Anda di bawah ini.</p>
+        </div>
+
+        <form id="contact-form" class="bg-gray-900 p-8 rounded-2xl border border-gray-700 shadow-xl space-y-4">
+          <div>
+            <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Nama Lengkap</label>
+            <input type="text" id="name" placeholder="Masukkan nama Anda" 
+                   class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-indigo-500">
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+            <input type="email" id="email" placeholder="nama@email.com" 
+                   class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-indigo-500">
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-medium text-gray-300 mb-1">Pesan</label>
+            <textarea id="message" rows="4" placeholder="Tuliskan pesan atau pertanyaan Anda..." 
+                      class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-indigo-500"></textarea>
+          </div>
+
+          <button type="submit" 
+                  class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-2.5 rounded-lg transition shadow-md cursor-pointer">
+            Kirim Pesan
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-gray-900 text-gray-400 py-8 px-4 sm:px-6 lg:px-8 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-center md:text-left">
+      <div>
+        <p class="font-bold text-white text-lg">FlipPlay</p>
+        <p class="mt-1">Next-Gen Digital Entertainment Platform.</p>
+      </div>
+      <div>
+        <p>&copy; 2026 FlipPlay. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="detail-dialog" class="m-auto w-full max-w-lg rounded-2xl bg-gray-800 text-gray-100 border border-gray-700 p-0 backdrop:bg-black/70">
+    <div id="detail-body"></div>
+    <div class="px-6 pb-6">
+      <button id="detail-close" type="button" class="w-full bg-gray-700 hover:bg-gray-600 text-gray-100 py-2 rounded-xl text-sm font-medium transition cursor-pointer">Tutup</button>
+    </div>
+  </dialog>
+
+  <script src="./config.js"></script>
+  <script src="./api.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

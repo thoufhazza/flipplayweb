@@ -1,0 +1,12 @@
+{
+  "scripts": {
+    "build:config": "node scripts/build-config.js",
+    "build:css": "tailwindcss -i ./src/main.css -o ./src/output.css",
+    "watch:css": "tailwindcss -i ./src/main.css -o ./src/output.css --watch",
+    "serve": "php -S localhost:5500 -t src"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}
